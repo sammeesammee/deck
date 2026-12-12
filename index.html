@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Control Deck</title>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/led.css">
+  <link rel="stylesheet" href="css/mixer.css">
+</head>
+
+<body>
+
+  <!-- ================= 1. HOME VIEW ================= -->
+  <section id="view-home" class="view active">
+    <header class="home-header">
+      <h1>CONTROL DECK</h1>
+    </header>
+
+    <nav class="home-menu">
+      <button class="menu-card card-led" data-target="led">
+        <span class="icon">💡</span>
+        <span class="title">LED Controller</span>
+        <span class="sub">Lights, colors, and brightness</span>
+      </button>
+
+      <button class="menu-card card-audio" data-target="audio">
+        <span class="icon">🎚️</span>
+        <span class="title">Audio Mixer</span>
+        <span class="sub">PC volumes and channels</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ================= 2. LED CONTROLLER VIEW ================= -->
+  <section id="view-led" class="view">
+    <header class="top-bar">
+      <button class="btn-back" data-target="home">← Home</button>
+      <h2>LED Controller</h2>
+    </header>
+
+    <div class="grid-led">
+      <button class="btn-on" data-dest="led" data-path="/on">TURN ON</button>
+      <button class="btn-off" data-dest="led" data-path="/off">TURN OFF</button>
+      <button class="btn-red" data-dest="led" data-path="/color?c=red">RED</button>
+      <button class="btn-blue" data-dest="led" data-path="/color?c=blue">BLUE</button>
+    </div>
+
+    <div class="slider-box">
+      <label for="lum">Brightness: <span id="val-lum">100%</span></label>
+      <input type="range" id="lum" min="0" max="100" value="100" data-dest="led" data-channel="lum"
+        data-label="val-lum">
+    </div>
+  </section>
+
+  <!-- ================= 3. AUDIO MIXER VIEW ================= -->
+  <section id="view-audio" class="view">
+    <header class="top-bar">
+      <button class="btn-back" data-target="home">← Home</button>
+      <h2>Audio Mixer</h2>
+    </header>
+
+    <!-- Dynamically populated via WebSocket from Windows -->
+    <div id="mixer-board" class="mixer-board"></div>
+  </section>
+
+  <!-- Persistent Status Bar -->
+  <footer id="log">Connecting to PC...</footer>
+
+  <!-- Modular Scripts (loaded in dependency order) -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mixer.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

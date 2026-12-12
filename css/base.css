@@ -1,0 +1,165 @@
+/* ==========================================================================
+   BASE — Purple Nebula (Landscape Phone)
+   Dark Material You tonal palette in nebula purple. Original variable names
+   (--bg-main, --accent-led, etc.) are preserved as aliases.
+   ========================================================================== */
+
+:root {
+  /* Purple Nebula Palette */
+  --nb-primary: #cdb3fb;
+  --nb-on-primary: #3b2570;
+  --nb-primary-container: #5a3d96;
+  --nb-on-primary-container: #ebdcff;
+  --nb-secondary: #d1c2f0;
+  --nb-secondary-container: #503f7a;
+  --nb-on-secondary-container: #eadffc;
+  --nb-tertiary: #f1b5de;
+  --nb-tertiary-container: #703a6c;
+  --nb-on-tertiary-container: #ffd8f0;
+
+  --nb-surface-lowest: #130c1e;
+  --nb-surface: #1a1128;
+  --nb-surface-low: #211733;
+  --nb-surface-container: #281d3d;
+  --nb-surface-high: #33264d;
+  --nb-surface-highest: #3f3060;
+
+  --nb-on-surface: #ece4f8;
+  --nb-on-surface-variant: #cfc3e6;
+  --nb-outline: #9a8db8;
+  --nb-outline-variant: #4f4270;
+
+  /* Core Variable Aliases */
+  --bg-main: var(--nb-surface);
+  --bg-surface: var(--nb-surface-container);
+  --bg-button: var(--nb-surface-high);
+  --border-subtle: var(--nb-outline-variant);
+  --text-primary: var(--nb-on-surface);
+  --text-secondary: var(--nb-on-surface-variant);
+  --accent-led: var(--nb-tertiary);
+  --accent-audio: var(--nb-primary);
+  --status-ok: #9fd3b0;
+  --status-danger: #b3566b;
+
+  /* Safe Area Insets (Notch and Rounded Corners in Landscape) */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  /* Nebula Ambient Background */
+  --nb-veil: 0.80;
+  --nb-nebula-bg:
+    radial-gradient(900px 600px at 85% -10%, rgba(190, 96, 200, 0.18), transparent 60%),
+    radial-gradient(1000px 700px at 5% 105%, rgba(120, 84, 230, 0.22), transparent 60%),
+    linear-gradient(var(--nb-surface), var(--nb-surface-lowest));
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--nb-surface);
+}
+
+body {
+  margin: 0;
+  padding:
+    max(8px, var(--safe-t)) max(14px, var(--safe-r)) max(8px, var(--safe-b)) max(14px, var(--safe-l));
+  background: var(--nb-nebula-bg) fixed;
+  color: var(--text-primary);
+  font-family: "Google Sans", "Roboto Flex", "Roboto", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* View Switching System */
+.view {
+  display: none;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.view.active {
+  display: flex;
+}
+
+/* Compact Single-Row Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(79, 66, 112, 0.55);
+  flex-shrink: 0;
+}
+
+.top-bar h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--nb-on-surface);
+}
+
+/* Tonal Pill Back Button */
+.btn-back {
+  background: var(--nb-secondary-container);
+  color: var(--nb-on-secondary-container);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-back:active {
+  background: var(--nb-surface-highest);
+}
+
+/* Generic Button Behavior */
+button {
+  font-family: inherit;
+  transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border: none;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Bottom Status Bar */
+#log {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--status-ok);
+  text-align: center;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(79, 66, 112, 0.45);
+  flex-shrink: 0;
+}
+
+/* Portrait Orientation Fallback */
+@media (orientation: portrait) {
+  body {
+    padding: max(12px, var(--safe-t)) 12px max(12px, var(--safe-b));
+  }
+
+  .top-bar h2 {
+    font-size: 1.2rem;
+  }
+}

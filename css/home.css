@@ -1,0 +1,82 @@
+/* ==========================================================================
+   HOME — Purple Nebula (Landscape): Side-by-side navigation cards
+   ========================================================================== */
+
+.home-header {
+  text-align: center;
+  margin: 2px 0 10px 0;
+  flex-shrink: 0;
+}
+
+.home-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--nb-on-surface-variant);
+}
+
+/* Side-by-Side Cards (Landscape) */
+.home-menu {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  flex-grow: 1;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+}
+
+.menu-card {
+  flex: 1;
+  max-height: none;
+  border-radius: 28px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--nb-on-surface);
+  font-weight: 600;
+  border: 1px solid rgba(236, 228, 248, 0.10);
+  box-shadow: 0 6px 20px rgba(10, 5, 20, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.menu-card .icon {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+  line-height: 1;
+}
+
+.menu-card .title {
+  font-size: 1.3rem;
+}
+
+.menu-card .sub {
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-top: 3px;
+}
+
+/* Desaturated Tonal Card Gradients */
+.card-led {
+  background: linear-gradient(135deg, var(--nb-tertiary-container), #8c5584);
+}
+
+.card-audio {
+  background: linear-gradient(135deg, var(--nb-primary-container), #46519a);
+}
+
+/* Stack Cards Vertically in Portrait Mode */
+@media (orientation: portrait) {
+  .home-menu {
+    flex-direction: column;
+  }
+
+  .menu-card {
+    max-height: 180px;
+  }
+}
