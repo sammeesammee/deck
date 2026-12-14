@@ -22,10 +22,11 @@
     </header>
 
     <nav class="home-menu">
-      <button class="menu-card card-led" data-target="led">
+      <!-- Points to the new LED submenu hub instead of direct controls -->
+      <button class="menu-card card-led" data-target="led-menu">
         <span class="icon">💡</span>
         <span class="title">LED Controller</span>
-        <span class="sub">Lights, colors, and brightness</span>
+        <span class="sub">Zones, PC lighting, and sync</span>
       </button>
 
       <button class="menu-card card-audio" data-target="audio">
@@ -36,11 +37,42 @@
     </nav>
   </section>
 
-  <!-- ================= 2. LED CONTROLLER VIEW ================= -->
-  <section id="view-led" class="view">
+  <!-- ================= 2. LED SUBMENU HUB ================= -->
+  <section id="view-led-menu" class="view">
     <header class="top-bar">
       <button class="btn-back" data-target="home">← Home</button>
       <h2>LED Controller</h2>
+    </header>
+
+    <nav class="led-submenu-grid">
+      <button class="submenu-card" data-target="led-desk">
+        <span class="sub-icon">🖥️</span>
+        <span class="sub-title">Scrivania</span>
+      </button>
+
+      <button class="submenu-card" data-target="wip" data-title="LED — PC">
+        <span class="sub-icon">💻</span>
+        <span class="sub-title">PC</span>
+      </button>
+
+      <button class="submenu-card" data-target="wip" data-title="LED — Camera">
+        <span class="sub-icon">🛏️</span>
+        <span class="sub-title">Camera</span>
+      </button>
+
+      <button class="submenu-card" data-target="wip" data-title="LED — Sync">
+        <span class="sub-icon">🔄</span>
+        <span class="sub-title">Sync</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ================= 3. LED DESK CONTROLLER VIEW ================= -->
+  <section id="view-led-desk" class="view">
+    <header class="top-bar">
+      <!-- Goes back one level to the LED submenu hub -->
+      <button class="btn-back" data-target="led-menu">← LED Menu</button>
+      <h2>LED — Scrivania</h2>
     </header>
 
     <div class="grid-led">
@@ -57,7 +89,19 @@
     </div>
   </section>
 
-  <!-- ================= 3. AUDIO MIXER VIEW ================= -->
+  <!-- ================= 4. WORK IN PROGRESS VIEW ================= -->
+  <section id="view-wip" class="view">
+    <header class="top-bar">
+      <button class="btn-back" data-target="led-menu">← LED Menu</button>
+      <h2 id="wip-title">Work in Progress</h2>
+    </header>
+
+    <div class="wip-container">
+      <p class="wip-text">Work in progress...</p>
+    </div>
+  </section>
+
+  <!-- ================= 5. AUDIO MIXER VIEW ================= -->
   <section id="view-audio" class="view">
     <header class="top-bar">
       <button class="btn-back" data-target="home">← Home</button>

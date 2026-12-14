@@ -2,10 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. Start real-time WebSocket connection for Audio Mixer sync
   Api.connectAudioSocket();
 
-  // 2. Navigation buttons (Home cards & Back buttons)
+  // 2. Navigation buttons (Home cards, Submenu cards & Back buttons)
   document.querySelectorAll("[data-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      Navigation.showView(btn.dataset.target);
+      Navigation.showView(btn.dataset.target, btn.dataset.title || null);
     });
   });
 
