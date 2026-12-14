@@ -21,7 +21,7 @@
 .home-menu {
   display: flex;
   flex-direction: row;
-  gap: 16px;
+  gap: 14px;
   flex-grow: 1;
   align-items: stretch;
   justify-content: center;
@@ -32,7 +32,7 @@
   flex: 1;
   max-height: none;
   border-radius: 28px;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -45,17 +45,17 @@
 }
 
 .menu-card .icon {
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   margin-bottom: 6px;
   line-height: 1;
 }
 
 .menu-card .title {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 
 .menu-card .sub {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 400;
   opacity: 0.8;
   margin-top: 3px;
@@ -64,6 +64,10 @@
 /* Desaturated Tonal Card Gradients */
 .card-led {
   background: linear-gradient(135deg, var(--nb-tertiary-container), #8c5584);
+}
+
+.card-music {
+  background: linear-gradient(135deg, #6d2e5b, #4a2759);
 }
 
 .card-audio {

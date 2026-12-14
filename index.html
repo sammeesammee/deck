@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/led.css">
   <link rel="stylesheet" href="css/mixer.css">
+  <link rel="stylesheet" href="css/music.css">
 </head>
 
 <body>
@@ -22,11 +23,16 @@
     </header>
 
     <nav class="home-menu">
-      <!-- Points to the new LED submenu hub instead of direct controls -->
       <button class="menu-card card-led" data-target="led-menu">
         <span class="icon">💡</span>
         <span class="title">LED Controller</span>
         <span class="sub">Zones, PC lighting, and sync</span>
+      </button>
+
+      <button class="menu-card card-music" data-target="music">
+        <span class="icon">🎵</span>
+        <span class="title">YouTube Music</span>
+        <span class="sub">Playback, queue, and search</span>
       </button>
 
       <button class="menu-card card-audio" data-target="audio">
@@ -67,10 +73,47 @@
     </nav>
   </section>
 
-  <!-- ================= 3. LED DESK CONTROLLER VIEW ================= -->
+  <!-- ================= 3. YOUTUBE MUSIC VIEW ================= -->
+  <section id="view-music" class="view">
+    <header class="top-bar">
+      <button class="btn-back" data-target="home">← Home</button>
+      <h2>YouTube Music</h2>
+    </header>
+
+    <div class="music-container">
+      <!-- Now Playing Card -->
+      <div class="now-playing-card">
+        <img id="music-cover" src="" alt="" class="music-cover hidden">
+        <div class="track-meta">
+          <div id="music-title" class="track-title">Not Connected</div>
+          <div id="music-artist" class="track-artist">Open Pear Desktop on PC</div>
+        </div>
+      </div>
+
+      <!-- Transport & Like Controls -->
+      <div class="music-controls">
+        <button id="music-prev-btn" class="transport-btn" aria-label="Previous">⏮</button>
+        <button id="music-play-btn" class="transport-btn primary" aria-label="Play or Pause">▶</button>
+        <button id="music-next-btn" class="transport-btn" aria-label="Next">⏭</button>
+        <button id="music-like-btn" class="transport-btn like-btn" aria-label="Like Song">👍</button>
+      </div>
+
+      <!-- Search & Add to Queue -->
+      <form id="music-search-form" class="music-search-bar">
+        <input type="text" id="music-search-input" placeholder="Search song to add..." autocomplete="off">
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+      <div id="music-search-results" class="music-list search-results hidden"></div>
+
+      <!-- Active Queue -->
+      <div class="queue-header">Queue</div>
+      <div id="music-queue-list" class="music-list queue-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. LED DESK CONTROLLER VIEW ================= -->
   <section id="view-led-desk" class="view">
     <header class="top-bar">
-      <!-- Goes back one level to the LED submenu hub -->
       <button class="btn-back" data-target="led-menu">← LED Menu</button>
       <h2>LED — Scrivania</h2>
     </header>
@@ -89,7 +132,7 @@
     </div>
   </section>
 
-  <!-- ================= 4. WORK IN PROGRESS VIEW ================= -->
+  <!-- ================= 5. WORK IN PROGRESS VIEW ================= -->
   <section id="view-wip" class="view">
     <header class="top-bar">
       <button class="btn-back" data-target="led-menu">← LED Menu</button>
@@ -101,7 +144,7 @@
     </div>
   </section>
 
-  <!-- ================= 5. AUDIO MIXER VIEW ================= -->
+  <!-- ================= 6. AUDIO MIXER VIEW ================= -->
   <section id="view-audio" class="view">
     <header class="top-bar">
       <button class="btn-back" data-target="home">← Home</button>
@@ -121,6 +164,7 @@
   <script src="js/mixer.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/music.js"></script>
 </body>
 
 </html>

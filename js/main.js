@@ -31,4 +31,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 5. Recalculate fader dimensions on window/orientation resize
   window.addEventListener("resize", () => Mixer.resizeFaders());
+  window.musicController = new MusicController();
 });

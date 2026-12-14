@@ -22,5 +22,9 @@ const Navigation = {
     if (viewName === "audio") {
       Mixer.resizeFaders();
     }
+
+    if (viewName === "music" && window.musicController) {
+      window.musicController.refreshState();
+    }
   }
 };
